@@ -1,0 +1,52 @@
+﻿@*
+	Main Layout RightNavbar Component
+*@
+
+<ul class="navbar-nav ml-auto">
+    <!-- Messages Dropdown Menu -->
+    <li class="nav-item dropdown">
+        <a class="nav-link" data-toggle="dropdown" href="#">
+            <i class="far fa-comments"></i>
+            <span class="badge badge-danger navbar-badge">@ViewBag.UnreadMessagesCount</span>
+        </a>
+        <div class="dropdown-menu dropdown-menu-lg dropdown-menu-right">
+
+            @foreach(var item in Model)
+            {
+                <a href="#" class="dropdown-item">
+                    <!-- Message Start -->
+                    <div class="media">
+                        <div class="media-body">
+                            <h3 class="dropdown-item-title">
+                                @item.Sender.FirstName @item.Sender.LastName
+                            </h3>
+                            <p class="text-sm">@item.Subject</p>
+                            <p class="text-sm text-muted"><i class="far fa-clock mr-1"></i>@item.SendDate</p>
+                        </div>
+                    </div>
+                    <!-- Message End -->
+                </a>
+            }
+            
+            <div class="dropdown-divider"></div>
+            <a href="/Message/UnreadMessages" class="dropdown-item dropdown-footer">Okunmamış Tüm Mesajları Gör</a>
+        </div>
+    </li>
+    <!-- Notifications Dropdown Menu -->
+    <li class="nav-item dropdown">
+        <a class="nav-link" data-toggle="dropdown" href="#">
+            <i class="fas fa-sign-out-alt"></i>
+        </a>
+        <div class="dropdown-menu dropdown-menu-lg dropdown-menu-right">
+            <span class="dropdown-item dropdown-header">@ViewBag.firstName @ViewBag.lastName</span>
+            <div class="dropdown-divider"></div>
+            <a href="/Login/Index" class="dropdown-item">
+                <i class="fas fa-sign-out-alt"></i>
+                 Çıkış Yap
+            </a>
+            
+            
+        </div>
+    </li>
+    
+</ul>

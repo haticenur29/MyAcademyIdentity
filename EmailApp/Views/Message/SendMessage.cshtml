@@ -1,0 +1,40 @@
+﻿@model SendMessageViewModel
+@{
+    ViewData["Title"] = "SendMessage";
+    Layout = "~/Views/MainLayout/Index.cshtml";
+}
+
+<div class="col-md-9">
+    <form method="post">
+    <div class="card card-primary card-outline">
+        <div class="card-header">
+            <h3 class="card-title">Yeni Mail Oluştur</h3>
+        </div>
+        <!-- /.card-header -->
+        <div class="card-body">
+            <div class="form-group">
+                <input class="form-control" asp-for="ReceiverEmail" placeholder="Kime:" required>
+            </div>
+            <div class="form-group">
+                <input class="form-control" asp-for="Subject" placeholder="Konu:" required>
+            </div>
+            <div class="form-group">
+                <textarea class="form-control" asp-for="Body" style="height: 300px" required>
+                
+                </textarea>
+            </div>
+            
+        </div>
+        <!-- /.card-body -->
+        <div class="card-footer">
+            <div class="float-right">
+                <button asp-action="SaveToDraft" asp-controller="Message" class="btn btn-default"><i class="fas fa-pencil-alt"></i> Taslak Olarak Kaydet</button>
+                <button asp-action="SendMessage" asp-controller="Message" type="submit" class="btn btn-primary"><i class="far fa-envelope"></i> Gönder</button>
+            </div>
+        </div>
+        <!-- /.card-footer -->
+    </div>
+    </form>
+    <!-- /.card -->
+</div>
+
